@@ -1,0 +1,529 @@
+:root {
+  color-scheme: light;
+  --paper: #fcfbf8;
+  --ink: #1f211f;
+  --muted: #565951;
+  --accent: #303b8c;
+  --rule: #deddd5;
+  --art-paper: #efeee8;
+  --blue-paper: #eeeff7;
+  --gutter: clamp(1.25rem, 4.15vw, 3.75rem);
+  --mono: "Courier New", monospace;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body, h1, h2, h3, p, figure, ul {
+  margin: 0;
+}
+
+body {
+  line-height: 1.55;
+}
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-decoration-color: #a4a9c9;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.frame {
+  width: calc(100% - var(--gutter) * 2);
+  max-width: 82.5rem;
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 2;
+  inset: 0.75rem auto auto var(--gutter);
+  padding: 0.6rem 1rem;
+  color: white;
+  background: var(--accent);
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.site-header,
+.site-header nav,
+.site-footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.site-header {
+  justify-content: space-between;
+  min-height: 4.25rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.875rem;
+}
+
+.site-header nav {
+  justify-content: flex-end;
+  gap: clamp(0.8rem, 2.4vw, 2rem);
+  white-space: nowrap;
+}
+
+.site-header a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-header a:hover,
+.site-header a[aria-current="page"] {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.wordmark {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.65rem, 4.1vw, 4rem);
+  padding-block: clamp(2.15rem, 3.65vw, 3.25rem) clamp(1.65rem, 2.8vw, 2.55rem);
+}
+
+h1 {
+  font-size: clamp(2.7rem, 5.55vw, 5.05rem);
+  font-weight: 700;
+  letter-spacing: -0.066em;
+  line-height: 0.99;
+  text-wrap: balance;
+}
+
+.intro h1 {
+  margin-block: 0.7rem 1.2rem;
+}
+
+.label {
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.lead {
+  max-width: 38ch;
+  color: var(--muted);
+  font-size: clamp(1.06rem, 1.63vw, 1.33rem);
+  line-height: 1.45;
+}
+
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 17.75rem;
+  object-fit: cover;
+}
+
+.cover figcaption {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  text-align: right;
+}
+
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  padding-block: 1.15rem 0.7rem;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: 1.25rem;
+}
+
+h2 {
+  font-size: clamp(1.55rem, 2.6vw, 2.15rem);
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.35vw, 2.15rem);
+  margin-block: 1.35rem clamp(2.25rem, 5vw, 4rem);
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  min-width: 0;
+  border-top: 1px solid var(--rule);
+}
+
+.card > a {
+  display: block;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card-image,
+.art-stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--art-paper);
+}
+
+.card-image {
+  aspect-ratio: 8 / 5;
+}
+
+.card-image img {
+  position: absolute;
+  display: block;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.card-image.media-cover img {
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 0.82rem 0.15rem 0.8rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.card-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.7rem;
+  margin-block: 0.3rem;
+  font-size: clamp(1.3rem, 2.05vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.card-credit {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.arrow {
+  color: var(--accent);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.card > a:hover .card-title {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.card-project {
+  border-top-color: var(--accent);
+}
+
+.card-project .card-body {
+  padding-inline: 0.72rem;
+  background: var(--blue-paper);
+}
+
+.detail-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: end;
+  gap: clamp(1.35rem, 4vw, 3.4rem);
+  padding-block: clamp(2rem, 4.45vw, 3.5rem) clamp(1.45rem, 2.65vw, 2.25rem);
+}
+
+.detail-header h1 {
+  margin-top: 0.45rem;
+  font-size: clamp(2.55rem, 5.25vw, 4.7rem);
+  text-wrap: initial;
+}
+
+.detail-header .lead {
+  padding-bottom: 0.22rem;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1.35rem, 3.7vw, 3.5rem);
+}
+
+.detail-figure {
+  min-width: 0;
+}
+
+.art-stage img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: clamp(21rem, 38vw, 32.5rem);
+  object-fit: contain;
+}
+
+.detail-figure figcaption {
+  padding-block: 0.68rem 0.35rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.detail-figure figcaption > span {
+  display: block;
+}
+
+.detail-figure figcaption a {
+  white-space: nowrap;
+}
+
+.process-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.5rem, 1.2vw, 1.25rem);
+}
+
+.process-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.process-pair .label {
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+.lesson-block {
+  padding-block: 0.95rem 1.1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.lesson-block h2 {
+  margin-bottom: 0.42rem;
+  font-size: 1.13rem;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.15;
+}
+
+.lesson-block p {
+  max-width: 45ch;
+  font-size: clamp(0.94rem, 1.23vw, 1.055rem);
+  line-height: 1.5;
+}
+
+.assignment-note,
+.milestone-note {
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.milestone-note,
+.milestones {
+  margin-top: clamp(1.2rem, 2.5vw, 2.5rem);
+}
+
+.project-milestones {
+  margin-top: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.project-milestones li {
+  display: grid;
+  grid-template-columns: minmax(5.75rem, max-content) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.6rem 1.05rem;
+  padding-block: 0.48rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.9rem;
+}
+
+.project-milestones .label {
+  font-size: 0.75rem;
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-block: clamp(2rem, 4.15vw, 3.45rem) clamp(1.25rem, 2.5vw, 2rem);
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--rule);
+}
+
+.pager a {
+  display: block;
+  padding-block: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.pager a + a {
+  text-align: right;
+}
+
+.pager .label {
+  display: block;
+  margin-bottom: 0.25rem;
+  text-decoration: none;
+}
+
+.site-footer {
+  justify-content: flex-end;
+  padding-block: 1rem 1.9rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 58rem) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 45rem) {
+  .intro,
+  .detail-header,
+  .detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .intro,
+  .detail-header {
+    gap: 1rem;
+    padding-top: 1.9rem;
+  }
+
+  .intro h1,
+  .detail-header h1 {
+    font-size: clamp(2.4rem, 10vw, 4.15rem);
+  }
+
+  .intro h1 {
+    margin-block: 0.55rem 0.75rem;
+  }
+
+  .cover img {
+    max-height: 15rem;
+  }
+
+  .art-stage img {
+    max-height: min(75vh, 31rem);
+  }
+
+  .lesson-block {
+    padding-block: 0.85rem;
+  }
+}
+
+@media (max-width: 35rem) {
+  .site-header {
+    min-height: 3.75rem;
+    gap: 0.65rem;
+    font-size: 0.78rem;
+  }
+
+  .wordmark {
+    font-size: 0.7rem;
+  }
+
+  .card-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-body {
+    padding-block: 0.72rem 0.85rem;
+  }
+
+  .project-milestones li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Six entries fit two complete rows at desktop width. */
+.card > a { display: flex; flex-direction: column; }
+.card-body { flex: 1; }
+.cover img { object-position: center 59%; }
+.cover a { color: inherit; }
+.card-image.relief { background: #fff; }
+.card-image.relief img { transform: scale(1.27); }
+.card-image.tray img { object-position: center 72%; }
+.detail-figure figcaption a { white-space: normal; }
+.process-pair figure { min-width: 0; }
+.process-pair .label { text-decoration: none; }
+.process-pair figcaption { padding-top: 0.4rem; }
+.detail-header .label { line-height: 1.6; }
+.lesson-block ul { padding-left: 1.1rem; }
+.lesson-block li + li { margin-top: 0.28rem; }
+.lesson-block summary { cursor: pointer; color: var(--accent); font-size: 0.94rem; }
+.lesson-block details p { margin-top: 0.55rem; }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.project-milestones li { grid-template-columns: 9.5rem minmax(0, 1fr); }
+@media (max-width: 35rem) {
+  .project-milestones li { grid-template-columns: minmax(0, 1fr); }
+  .wordmark { max-width: 9.5rem; }
+  .site-header nav { gap: 0.75rem; }
+  .process-pair { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 22rem) {
+  .site-header { flex-wrap: wrap; padding-block: 0.7rem; }
+  .wordmark { max-width: none; }
+}
+@media print {
+  .site-header nav, .site-footer, .pager, .arrow { display: none; }
+  .card, .lesson-block, figure { break-inside: avoid; }
+  details::details-content { display: block; content-visibility: visible; }
+}

@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A five-week Water and Earth studio culminating in a kinetic installation. An environmental API drives a plotter that moves grains across a tray of sand.">
+  <title>Shaping the Land — 塑地</title>
+  <link rel="canonical" href="https://www.aven.cc/Shaping-the-Land-27s/">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #191a18;
+      --muted: #5c5e58;
+      --rule: #ddded8;
+      --link: #303b89;
+      --paper: #f6f5ef;
+      --gap: clamp(36px, 6.2vw, 96px);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 18px; }
+    body {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4.6vw, 68px);
+      color: var(--ink);
+      background: white;
+      font: 16px/1.55 Arial, Helvetica, sans-serif;
+    }
+    h1, h2, p, figure, ol, ul { margin: 0; }
+    h1, h2 { letter-spacing: -.045em; line-height: 1.06; text-wrap: balance; }
+    h1 { margin: .22em 0 .29em; font-size: clamp(3.5rem, 6.7vw, 6.25rem); letter-spacing: -.061em; line-height: .96; }
+    h2 { margin-top: 14px; font-size: clamp(2rem, 3.35vw, 3rem); }
+    a { color: var(--link); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 4px; }
+    .skip { position: absolute; top: 8px; padding: 8px 14px; background: white; transform: translateY(-160%); }
+    .skip:focus { transform: none; }
+    .site-header, .site-header nav, footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; font-size: 13px; }
+    .site-header, footer { justify-content: space-between; padding: 24px 0 18px; }
+    .site-header { border-bottom: 1px solid var(--rule); }
+    .site-header a, footer a, .index a { color: inherit; text-decoration: none; }
+    .site-header a:hover, footer a:hover { color: var(--link); text-decoration: underline; }
+    .brand, .meta, .index span {
+      font-weight: 700;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .095em;
+      color: var(--muted);
+    }
+    .brand { font-size: 12px; letter-spacing: .065em; }
+    .hero, .week, .submission {
+      display: grid;
+      align-items: center;
+      gap: 26px var(--gap);
+    }
+    .hero { grid-template-columns: 4fr 6fr; padding: clamp(34px, 4vw, 60px) 0 34px; }
+    .hero .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; }
+    .hero [lang=zh] { font-size: 17px; font-weight: 500; letter-spacing: .13em; color: var(--ink); }
+    .intro { font-size: clamp(17px, 1.48vw, 21px); line-height: 1.45; max-width: 35ch; text-wrap: pretty; }
+    img { display: block; width: 100%; height: auto; background: var(--paper); }
+    figure, .week > * { min-width: 0; }
+    figcaption { margin-top: 10px; color: var(--muted); font-size: 12px; line-height: 1.5; text-wrap: pretty; }
+    figcaption a { color: var(--ink); text-decoration-color: #b4b5ae; }
+    figcaption a:hover { color: var(--link); }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .pair figcaption a { display: block; }
+    .index { display: grid; grid-template-columns: repeat(5, 1fr); padding: 0; border-block: 1px solid var(--rule); list-style: none; }
+    .index li + li { border-left: 1px solid var(--rule); }
+    .index a { display: block; height: 100%; padding: 17px clamp(10px, 1.45vw, 22px); font-size: clamp(14px, 1.24vw, 18px); }
+    .index span { display: block; margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+    .index a:hover, .index a:focus-visible { color: var(--link); background: var(--paper); }
+    .week {
+      grid-template-columns: minmax(0, 55fr) minmax(0, 45fr);
+      grid-template-rows: 1fr auto auto 1fr;
+      grid-template-areas: "art ." "art title" "art brief" "art .";
+      row-gap: 0;
+      padding: clamp(50px, 6.2vw, 90px) 0;
+    }
+    .week + .week { border-top: 1px solid var(--rule); }
+    .week > figure, .pair { grid-area: art; }
+    .week header { grid-area: title; }
+    .brief { grid-area: brief; }
+    .brief > p { margin-top: 20px; max-width: 43ch; font-size: clamp(17px, 1.42vw, 20px); text-wrap: pretty; }
+    .brief .result { display: flex; gap: 12px; margin: 22px 0 26px; max-width: 100%; font-size: 15px; }
+    .result b, .notes b { font-size: 11px; line-height: 2.15; text-transform: uppercase; letter-spacing: .08em; color: var(--link); }
+    .relief { width: min(100%, 500px); justify-self: center; }
+    .relief figcaption { text-align: center; }
+    .week:has(details[open]) { grid-template-rows: 0 auto auto 1fr; }
+    .week:has(details[open]) > figure, .week:has(details[open]) .pair { align-self: start; }
+    details { border-top: 1px solid var(--rule); }
+    summary {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 0;
+      list-style: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      flex: none;
+      margin-left: auto;
+      background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat,
+                  linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat;
+    }
+    details[open] summary::after { background-size: 100% 1.5px, 0 0; }
+    summary:hover, details[open] summary { color: var(--link); }
+    .notes, .checklist p { font-size: 15px; line-height: 1.6; color: #43453f; }
+    .notes { padding: 0 1em 0 0; list-style: none; }
+    .notes li + li { margin-top: 12px; }
+    .notes b { display: block; color: var(--muted); }
+    .submission {
+      grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+      padding: clamp(36px, 5vw, 72px);
+      background: var(--paper);
+    }
+    .submission h2 { margin: 0 0 34px; }
+    .submission time { display: block; margin-top: 6px; line-height: 1.45; }
+    .submission time strong { display: block; font-size: clamp(23px, 2.25vw, 32px); letter-spacing: -.035em; }
+    .checklist { border-bottom: 1px solid #cbcdc4; }
+    .checklist details { border-color: #cbcdc4; }
+    .checklist summary { font-size: clamp(16px, 1.42vw, 20px); font-weight: 500; letter-spacing: -.02em; padding: 18px 0; }
+    .checklist p { margin: -2px 22px 22px 46px; text-wrap: pretty; }
+    .checklist svg { width: 32px; height: 32px; flex: none; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.4; }
+    footer { color: var(--muted); padding-bottom: 36px; }
+    @media (max-width: 840px) {
+      .site-header nav { gap: 8px 16px; }
+      .week { grid-template-columns: 1fr 1fr; }
+      .index a { padding: 12px 8px; }
+      .index span { letter-spacing: .04em; }
+      .pair { gap: 8px; }
+      .submission { padding: 32px; }
+    }
+    @media (max-width: 720px) {
+      .site-header { align-items: start; flex-direction: column; padding: 20px 0 14px; }
+      .hero, .submission { grid-template-columns: minmax(0, 1fr); }
+      h1 { font-size: clamp(3.55rem, 13.5vw, 5.25rem); }
+      .hero .intro { max-width: 44ch; }
+      .index { grid-template-columns: 1fr; }
+      .index li + li { border: 0; border-top: 1px solid var(--rule); }
+      .index a { display: flex; align-items: center; padding: 11px 0; font-size: 15px; }
+      .index span { min-width: 40%; margin: 0; }
+      .index a::after { content: "↓"; margin-left: auto; color: var(--muted); }
+      .week, .week:has(details[open]) {
+        grid-template-areas: "title" "art" "brief";
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        row-gap: 21px;
+        padding: 42px 0 28px;
+      }
+      h2 { margin-top: 8px; }
+      .brief > p { margin-top: 0; }
+      .brief .result { margin: 15px 0 19px; }
+      .submission { padding: 28px 20px; margin-inline: -20px; }
+      .submission h2 { margin-bottom: 22px; }
+      .checklist summary { padding: 15px 0; }
+      footer { font-size: 12px; }
+    }
+    @media print {
+      .site-header nav, .index, footer, summary::after { display: none; }
+      .week, .submission { break-inside: avoid; padding: 24px 0; }
+      details::details-content { display: block; content-visibility: visible; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="#top">Public and Environmental Art</a>
+    <nav aria-label="Course navigation">
+      <a href="#weeks">Weeks</a>
+      <a href="#week-5">Final</a>
+      <a href="#submission">Submission</a>
+      <a href="https://www.aven.cc/capturing-the-wind-27s/">Capturing the Wind ↗</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <section class="hero" aria-labelledby="course-title">
+      <div>
+        <p class="meta">Water + Earth · Spring 2027 <span lang="zh">塑地</span></p>
+        <h1 id="course-title">Shaping<br>the Land</h1>
+        <p class="intro">A plotter moves through a single tray of sand, guided by wind or ocean current data from an API. Each pass reshapes the ridges left by the last.</p>
+      </div>
+      <figure>
+        <img src="https://entangled.tools/infinite-sand-sorter/assets/imgs/myriad-001.jpeg" width="3000" height="2000" alt="A modified plotter holds a slender tool against sand, beside ridges pushed up by earlier passes" fetchpriority="high">
+        <figcaption><a href="https://entangled.tools/infinite-sand-sorter/">Agoston Nagy, <em>Infinite Sand Sorter</em>, 2024</a> · Myriad, Stockholm · Photo by Happy Wilder</figcaption>
+      </figure>
+    </section>
+
+    <nav id="weeks" aria-label="Five-week programme">
+      <ol class="index">
+        <li><a href="#week-1"><span>01 · 22 Feb</span>Moving cloth</a></li>
+        <li><a href="#week-2"><span>02 · 1 Mar</span>Current traces</a></li>
+        <li><a href="#week-3"><span>03 · 8 Mar</span>Sand relief</a></li>
+        <li><a href="#week-4"><span>04 · 15 Mar</span>Time diptych</a></li>
+        <li><a href="#week-5"><span>05 · 22 Mar</span>Field installation</a></li>
+      </ol>
+    </nav>
+
+    <article class="week" id="week-1" aria-labelledby="title-1">
+      <header>
+        <p class="meta">Week 1 · 22 February · Half session</p>
+        <h2 id="title-1">Make a moving line</h2>
+      </header>
+      <div class="pair">
+        <figure>
+          <img src="https://cdn.sanity.io/images/2f7qebi8/production/02dba8c95088c1fe36056240ea24c515f606de4c-2560x1920.jpg?w=850" width="850" height="638" alt="Raphael Hefti’s suspended band crossing the desert landscape" loading="lazy">
+          <figcaption><a href="https://www.desertx.org/art/five-things-you-can-t-wear-on-tv">Raphael Hefti, <em>Five things you can’t wear on TV</em></a> Desert X, 2025 · Photo by Lance Gerber</figcaption>
+        </figure>
+        <figure>
+          <img src="https://cdn.sanity.io/images/2f7qebi8/production/31022981fec5d718abef690cd2f9c2ec2753c200-2560x1920.jpg?w=850" width="850" height="638" alt="Strips of sand-coated fabric following the contours of the ground in Shono’s installation" loading="lazy">
+          <figcaption><a href="https://www.desertx.org/art/what-remains">Muhannad Shono, <em>What Remains</em></a> Desert X, 2025 · Photo by Lance Gerber</figcaption>
+        </figure>
+      </div>
+      <div class="brief">
+        <p>Let the wind lift a strip of cloth against the horizon. Lower one end until it brushes the sand.</p>
+        <p class="result"><b>Make</b> <span>A short film and a pair of before-and-after photos.</span></p>
+        <details>
+          <summary>Materials &amp; steps</summary>
+          <ul class="notes">
+            <li><b>Bring</b> Light cloth, clips, cotton cord and a phone. The studio provides supports outdoors.</li>
+            <li><b>In the air</b> Look at the suspended line in Hefti’s work. Hang your cloth low with some slack. Film from a fixed point, change the angle or slack, then film again.</li>
+            <li><b>On the ground</b> Look at how Shono’s fabric follows the sand. Anchor one end of your strip. Photograph the ground from the same position before and after contact. Try a light cord tail.</li>
+            <li><b>Compare</b> Note the single change you made and what the wind did, even if it fell still. Repeat one variation after class.</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <article class="week" id="week-2" aria-labelledby="title-2">
+      <header>
+        <p class="meta">Week 2 · 1 March · Half session</p>
+        <h2 id="title-2">Draw a current</h2>
+      </header>
+      <figure>
+        <img src="https://galeriavermelho.com.br/wp-content/uploads/2021/01/cadu-12edouardfraipont-1536x845.jpg" width="1536" height="845" alt="Ballpoint drawings from Cadu’s Windline Mar del Plata series" loading="lazy">
+        <figcaption><a href="https://galeriavermelho.com.br/en/artistas/cadu/">Cadu, <em>Windline Mar del Plata – Progressão</em>, 2016</a> · Photo by Edouard Fraipont</figcaption>
+      </figure>
+      <div class="brief">
+        <p>Follow one ocean current twice. Draw its path in sand with a rounded point, then with a brush or comb.</p>
+        <p class="result"><b>Make</b> <span>A path sketch and one photo per tool.</span></p>
+        <details>
+          <summary>Materials, steps &amp; 8 March sketch</summary>
+          <ul class="notes">
+            <li><b>Bring</b> A sketchbook, phone and rounded tip or soft brush. The studio provides a shared tray and a short marine API record with a path preview.</li>
+            <li><b>Map</b> <a href="https://pioneerworks.org/exhibitions/cadu-wind-line">Cadu’s pen follows wind readings</a>. For your drawing, read the current in time order. Let direction set the heading and speed set the length of each stroke. Sketch the path first.</li>
+            <li><b>Compare</b> Keep the path fixed. Note how each tool moves the grains. Label the source, location, time, units and mapping. Identify model estimates.</li>
+            <li><b>For 8 March</b> Sketch your installation with the tool above its tray. Show how one API value changes a movement and what that movement could do to a ridge.</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <article class="week" id="week-3" aria-labelledby="title-3">
+      <header>
+        <p class="meta">Week 3 · 8 March · Half session</p>
+        <h2 id="title-3">Draw a relief in sand</h2>
+      </header>
+      <figure class="relief">
+        <img src="https://jeanpierrehebert.com/imgLarge/033.jpg" width="859" height="792" alt="A small ball at the end of a circular groove, with tightly spaced traces and ridges in Jean-Pierre Hébert’s sand drawing" loading="lazy">
+        <figcaption><a href="https://jeanpierrehebert.com/31l.html">Jean-Pierre Hébert, <em>metagon 256</em>, 2005</a> · Sand trace 1255</figcaption>
+      </figure>
+      <div class="brief">
+        <p>Space the lines far apart, then draw them closer together. Where do two grooves begin to share a ridge?</p>
+        <p class="result"><b>Make</b> <span>A titled relief, photographed in full and in detail.</span></p>
+        <details>
+          <summary>Materials &amp; steps</summary>
+          <ul class="notes">
+            <li><b>Bring</b> A rounded tip, materials for a removable holder and a phone. The studio supplies shallow trays and a path of spaced arcs. The instructor will test the plotter and tray before confirming mount dimensions.</li>
+            <li><b>Draw</b> Follow the ball’s furrow in Hébert’s drawing. Sketch a transition from open to dense. Fit the tip and check its travel on paper. In sand, keep the depth steady as you narrow the gaps.</li>
+            <li><b>Light</b> Use light from the side for both views. Find a spot where the second pass reshaped the first ridge.</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <article class="week" id="week-4" aria-labelledby="title-4">
+      <header>
+        <p class="meta">Week 4 · 15 March · Full session</p>
+        <h2 id="title-4">One place, two times</h2>
+      </header>
+      <figure>
+        <img src="https://cdn.sanity.io/images/e2spbwbc/production/64b3179c0239dced2e41833e438eb76b96d40115-11444x8583.jpg?auto=format&amp;q=85&amp;w=1400" width="1400" height="1050" alt="Twenty-one square tide drawings by Jill Baroff installed across three rows, with dark bands shifting from panel to panel" loading="lazy">
+        <figcaption><a href="https://www.barthacontemporary.com/works/suite-of-twenty-one-tide-drawings-pacific-january-1-january-7-2008">Jill Baroff, <em>Pacific (January 1 – January 7, 2008)</em>, 2009</a> · Angus Mill Photography and Bartha Contemporary</figcaption>
+      </figure>
+      <div class="brief">
+        <p>Draw two equal periods of wind or current at one location. Level the sand between runs so the two surfaces can be compared.</p>
+        <p class="result"><b>Present</b> <span>A titled diptych and a working campus demo.</span></p>
+        <details>
+          <summary>Materials, steps &amp; campus trial</summary>
+          <ul class="notes">
+            <li><b>Bring</b> Your plotter tool, holder and tray. Choose two API records of equal duration or use the studio pair.</li>
+            <li><b>Draw</b> Baroff turns seven days of tides into 21 ink drawings. For your pair, keep the rule, scale, tip, depth and camera position fixed. Check direction conventions. A wind from the north moves south. A current toward the north moves north.</li>
+            <li><b>Pair</b> Place the photos side by side. Label each with place and source time. Point out where the change shows up in the sand.</li>
+            <li><b>On campus</b> Demonstrate the installation today. Show a change in the API values, the resulting movement of the plotter and a close shot of the grains shifting.</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <article class="week" id="week-5" aria-labelledby="title-5">
+      <header>
+        <p class="meta">Week 5 · 22 March · Full session · Final</p>
+        <h2 id="title-5">Run the sand plotter</h2>
+      </header>
+      <figure>
+        <img src="https://entangled.tools/infinite-sand-sorter/assets/imgs/myriad-002.jpeg" width="3000" height="2000" alt="Overhead view of a visitor watching the plotter and its tool beside furrows in a square bed of sand" loading="lazy">
+        <figcaption><a href="https://entangled.tools/infinite-sand-sorter/">Agoston Nagy, <em>Infinite Sand Sorter</em>, 2024</a> · Myriad, Stockholm · Photo by Happy Wilder</figcaption>
+      </figure>
+      <div class="brief">
+        <p>Let the API steer the plotter. Leave the sand in place between passes. Film one ridge as it builds, shifts or breaks apart.</p>
+        <p class="result"><b>Present</b> <span>A working installation and a filmed sequence.</span></p>
+        <details>
+          <summary>Field kit, mapping &amp; replay</summary>
+          <ul class="notes">
+            <li><b>Bring</b> Your tested plotter, removable tool, tray, controller, power supply, mapping and a dated API response for offline replay. Field site to be confirmed.</li>
+            <li><b>Map</b> Nagy’s software choreographs the tool. In your installation, wind or current data drives it. For example, use the direction of a <a href="https://open-meteo.com/en/docs/marine-weather-api">modelled Gulf current</a> for the rake’s heading and the current speed for stroke length. Keep the tool inside the tray.</li>
+            <li><b>Show</b> Let viewers see where tool meets sand. Label the data location, time and playback speed. Distinguish observations from model estimates and mark any saved response as a replay.</li>
+            <li><b>Film</b> Show the full machine, then hold the camera on one patch of sand through several successive strokes.</li>
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    <section class="submission" id="submission" aria-labelledby="package-title">
+      <header>
+        <h2 id="package-title">Final submission</h2>
+        <p class="meta">Proposed deadline</p>
+        <time datetime="2027-03-26T23:59:00+04:00"><strong>26 March 2027</strong>Friday · 23:59 UAE time</time>
+      </header>
+      <div class="checklist">
+        <details>
+          <summary>
+            <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M3 24V7h26v17M3 10h10m6 0h10M13 6h6v8h-6zM16 14v5M2 22h28l-2 5H4zM7 22l3-3h3m6 0h3l3 3"/></svg>
+            Working sand plotter
+          </summary>
+          <p>Exhibit the running API-driven plotter, tool and tray. Include the runnable mapping, a saved API response and short setup and replay instructions.</p>
+        </details>
+        <details>
+          <summary>
+            <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M2 6h12v20H2zM18 6h12v20H18zM2 19q5 0 6-4t6-4M2 23q6 0 8-5t4-3M18 13q5 0 6 4t6 4M18 9q6 0 8 5t4 3"/></svg>
+            Diptych &amp; field sequence
+          </summary>
+          <p>Show the Week 4 pair alongside a fixed-view sequence of one patch of sand changing during the field run.</p>
+        </details>
+        <details>
+          <summary>
+            <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M2 6h28v20H2zM13 11l8 5-8 5zM6 6v20M26 6v20M2 11h4m-4 5h4m-4 5h4m20-10h4m-4 5h4m-4 5h4"/></svg>
+            Film · 1–2 minutes
+          </summary>
+          <p>Include studio work, the campus trial and the field installation. Hold one uninterrupted close-up through several passes.</p>
+        </details>
+        <details>
+          <summary>
+            <svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6 3h14l6 6v20H6zM20 3v7h6M10 11h5m-5 5h12m-12 4h12m-12 4h7"/></svg>
+            A4 source sheet &amp; display plan
+          </summary>
+          <p>List the API, variables, units, place, time window, mapping and playback mode on one A4 sheet. Add the work’s title, a short label and a display plan.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer><span>Shaping the Land · Spring 2027</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>
